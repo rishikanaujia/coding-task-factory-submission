@@ -6,6 +6,8 @@ Point it at a repository and it produces tasks, each with a requirement, a refer
 
 > **Status: prototype.** The engine generates tasks for a repository, accepts only those that pass all six checks, and writes each accepted task as a package with its evidence, plus a run report; it has been run on real repositories, including itsdangerous and click. The web application runs the same engine: add a repository, start a run, review and approve tasks, and download them, including as Harbor tasks. The hackathon submission is described below.
 
+**Hackathon reviewers:** the technical explanation (design decisions, assumptions, reused components, models and variation strategy) is [Task Factory - Technical Explanation.pdf](Task%20Factory%20-%20Technical%20Explanation.pdf). The six submitted tasks are in [`submission/click-cf19179/`](submission/click-cf19179/).
+
 ## Why
 
 Public benchmarks measure AI coding models on open-source code the models may already have seen. They cannot say which model works best on *your* code, or whether a model update made it worse. Writing a private benchmark by hand is slow, and tasks written by an AI model are cheap but untrustworthy unless something verifies them.
