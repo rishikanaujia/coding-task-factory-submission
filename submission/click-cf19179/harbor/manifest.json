@@ -1,0 +1,31 @@
+{
+  "format": "Harbor 0.25 tasks",
+  "license": "BSD-3-Clause",
+  "tasks": [
+    {
+      "package": "001-add-preserve-paragraphs-parameter-to-style",
+      "task": "001-add-preserve-paragraphs-parameter-to-style"
+    },
+    {
+      "package": "002-add-optional-multiple-argument-support-to-tuple",
+      "task": "002-add-optional-multiple-argument-support-to-tuple"
+    },
+    {
+      "package": "003-add-hidden-parameter-to-argument-class",
+      "task": "003-add-hidden-parameter-to-argument-class"
+    },
+    {
+      "package": "004-support-case-insensitive-matching-in-path-type",
+      "task": "004-support-case-insensitive-matching-in-path-type"
+    },
+    {
+      "package": "005-add-show-default-on-error-parameter-to-option",
+      "task": "005-add-show-default-on-error-parameter-to-option"
+    },
+    {
+      "package": "006-add-custom-error-message-formatting-to-choice",
+      "task": "006-add-custom-error-message-formatting-to-choice"
+    }
+  ],
+  "left_out": []
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission/click-cf19179/harbor/002-add-optional-multiple-argument-support-to-tuple"
+    },
+    "trial_name": "002-add-optional-multiple-argume__E3iisrH",
+    "trials_dir": "harbor-results/oracle-002-add-optional-multiple-argument-support-to-tuple/2026-12-04__18-11-01",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f965757e-3101-414b-8143-7f0ada81aeee"
+}

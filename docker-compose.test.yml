@@ -1,0 +1,35 @@
+# Throwaway PostgreSQL and Redis for the backend tests: `make services`.
+#
+# Separate from docker-compose.yml on purpose. The tests must never touch the
+# development database, and must not depend on anything in .env. Data is kept
+# in memory and is gone when the containers stop. The credentials below are
+# for these containers only, which listen on 127.0.0.1.
+
+name: task-factory-test
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: task_factory
+      POSTGRES_PASSWORD: task_factory
+      POSTGRES_DB: task_factory_test
+    ports:
+      - "127.0.0.1:54330:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U task_factory -d task_factory_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:63800:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 1s
+      timeout: 3s
+      retries: 60

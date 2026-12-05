@@ -1,0 +1,13 @@
+{
+ "reward": 0.0,
+ "new_tests": 4,
+ "new_tests_passed": 0,
+ "new_tests_not_passed": {
+  "tests.test_show_default_on_error::test_attribute_stored": "failed",
+  "tests.test_show_default_on_error::test_default_shown_on_error": "failed",
+  "tests.test_show_default_on_error::test_no_default_no_suffix": "failed",
+  "tests.test_show_default_on_error::test_valid_value_unaffected": "failed"
+ },
+ "existing_tests": 2435,
+ "existing_tests_broken": {}
+}

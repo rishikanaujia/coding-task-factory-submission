@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission/click-cf19179/harbor/005-add-show-default-on-error-parameter-to-option"
+    },
+    "trial_name": "005-add-show-default-on-error-pa__jawuwfY",
+    "trials_dir": "harbor-results/oracle-005-add-show-default-on-error-parameter-to-option/2026-12-04__18-12-30",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "dd59f62b-478f-4889-8426-1dace2aebbab"
+}

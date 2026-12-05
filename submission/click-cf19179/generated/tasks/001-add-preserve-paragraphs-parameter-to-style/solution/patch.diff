@@ -1,0 +1,45 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..704da34 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -651,6 +651,7 @@ def style(
+     reverse: bool | None = None,
+     strikethrough: bool | None = None,
+     reset: bool = True,
++    preserve_paragraphs: bool = False,
+ ) -> str:
+     """Styles a text with ANSI styles and returns the new string.  By
+     default the styling is self contained which means that at the end
+@@ -712,6 +713,12 @@ def style(
+     :param reset: by default a reset-all code is added at the end of the
+                   string which means that styles do not carry over.  This
+                   can be disabled to compose styles.
++    :param preserve_paragraphs: if true, the text is split at runs of two
++        or more newlines and each paragraph is styled separately, while
++        the newline runs are kept verbatim and unstyled.
++
++    .. versionchanged:: 8.5.0
++        Added the ``preserve_paragraphs`` parameter.
+ 
+     .. versionchanged:: 8.5.0
+         All invalid color values raise :exc:`ValueError`. 256-color index
+@@ -759,6 +766,19 @@ def style(
+         bits.append(f"\033[{7 if reverse else 27}m")
+     if strikethrough is not None:
+         bits.append(f"\033[{9 if strikethrough else 29}m")
++
++    if preserve_paragraphs:
++        prefix = "".join(bits)
++        suffix = _ansi_reset_all if reset else ""
++        parts = re.split(r"(\n{2,})", text)
++        out = []
++        for i, part in enumerate(parts):
++            if i % 2:
++                out.append(part)
++            elif part or len(parts) == 1:
++                out.append(f"{prefix}{part}{suffix}")
++        return "".join(out)
++
+     bits.append(text)
+     if reset:
+         bits.append(_ansi_reset_all)

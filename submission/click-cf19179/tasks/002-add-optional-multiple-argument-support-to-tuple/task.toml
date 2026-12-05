@@ -1,0 +1,38 @@
+[task]
+format_version = 1
+id = "002-add-optional-multiple-argument-support-to-tuple"
+title = "Add optional multiple argument support to Tuple type"
+type = "behaviour_change"
+size = "small"
+area = "src/click/types.py"
+summary = "Add a multiple parameter to the Tuple type constructor that allows the same tuple pattern to be accepted and converted multiple times, enabling composition of tuple values."
+
+[repository]
+name = "click"
+source = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+
+[environment]
+runner = "docker"
+image = "task-factory/click:cf19179e8e2f-70914cb5"
+python_version = "3.12"
+install_cmd = "python -m pip install --quiet --upgrade pip && python -m pip install --quiet -e . && python -m pip install --quiet --group tests && python -m pip install --quiet pytest"
+test_cmd = "python -m pytest"
+
+[tests]
+files = [
+    "tests/test_tuple_multiple.py",
+]
+fail_to_pass = [
+    "tests.test_tuple_multiple::test_arity_and_info_unchanged",
+    "tests.test_tuple_multiple::test_default_not_multiple",
+    "tests.test_tuple_multiple::test_multiple_bad_item",
+    "tests.test_tuple_multiple::test_multiple_bad_length",
+    "tests.test_tuple_multiple::test_multiple_converts_each",
+    "tests.test_tuple_multiple::test_multiple_empty",
+    "tests.test_tuple_multiple::test_multiple_positional",
+]
+pass_to_pass = [
+    "tests.test_tuple_multiple::test_default_wrong_length_fails",
+]
+existing_count = 2434

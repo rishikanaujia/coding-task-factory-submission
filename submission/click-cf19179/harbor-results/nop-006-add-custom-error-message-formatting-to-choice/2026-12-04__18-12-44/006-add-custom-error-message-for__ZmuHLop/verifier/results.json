@@ -1,0 +1,18 @@
+{
+ "reward": 0.0,
+ "new_tests": 9,
+ "new_tests_passed": 0,
+ "new_tests_not_passed": {
+  "tests.test_choice_error_format::test_case_insensitive_choices_normalized": "failed",
+  "tests.test_choice_error_format::test_cli_output": "failed",
+  "tests.test_choice_error_format::test_convert_raises_with_custom_message": "failed",
+  "tests.test_choice_error_format::test_custom_format_placeholders": "failed",
+  "tests.test_choice_error_format::test_default_is_none": "failed",
+  "tests.test_choice_error_format::test_escaped_braces_and_partial_placeholders": "failed",
+  "tests.test_choice_error_format::test_info_dict_unchanged": "failed",
+  "tests.test_choice_error_format::test_positional_third_argument": "failed",
+  "tests.test_choice_error_format::test_valid_value_still_converts": "failed"
+ },
+ "existing_tests": 2434,
+ "existing_tests_broken": {}
+}

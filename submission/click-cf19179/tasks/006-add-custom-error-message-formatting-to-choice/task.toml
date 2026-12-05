@@ -1,0 +1,38 @@
+[task]
+format_version = 1
+id = "006-add-custom-error-message-formatting-to-choice"
+title = "Add custom error message formatting to Choice type"
+type = "feature"
+size = "medium"
+area = "src/click/types.py"
+summary = "Add an optional error_message_format parameter to Choice type that allows customization of the error message when an invalid choice is provided, supporting templates with placeholders for value and choices."
+
+[repository]
+name = "click"
+source = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+
+[environment]
+runner = "docker"
+image = "task-factory/click:cf19179e8e2f-70914cb5"
+python_version = "3.12"
+install_cmd = "python -m pip install --quiet --upgrade pip && python -m pip install --quiet -e . && python -m pip install --quiet --group tests && python -m pip install --quiet pytest"
+test_cmd = "python -m pytest"
+
+[tests]
+files = [
+    "tests/test_choice_error_format.py",
+]
+fail_to_pass = [
+    "tests.test_choice_error_format::test_case_insensitive_choices_normalized",
+    "tests.test_choice_error_format::test_cli_output",
+    "tests.test_choice_error_format::test_convert_raises_with_custom_message",
+    "tests.test_choice_error_format::test_custom_format_placeholders",
+    "tests.test_choice_error_format::test_default_is_none",
+    "tests.test_choice_error_format::test_escaped_braces_and_partial_placeholders",
+    "tests.test_choice_error_format::test_info_dict_unchanged",
+    "tests.test_choice_error_format::test_positional_third_argument",
+    "tests.test_choice_error_format::test_valid_value_still_converts",
+]
+pass_to_pass = []
+existing_count = 2434

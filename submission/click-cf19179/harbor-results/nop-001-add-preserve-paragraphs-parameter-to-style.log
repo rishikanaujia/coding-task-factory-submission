@@ -1,0 +1,26 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:15 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 15s
+Results written to 
+harbor-results/nop-001-add-preserve-paragr
+aphs-parameter-to-style/2026-12-04__18-10-10/result.json
+Inspect results by running `harbor view 
+harbor-results/nop-001-add-preserve-paragr
+aphs-parameter-to-style`
+Share results by running `harbor upload 
+harbor-results/nop-001-add-preserve-paragr
+aphs-parameter-to-style/2026-12-04__18-10-10`
+

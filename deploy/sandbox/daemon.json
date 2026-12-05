@@ -1,0 +1,7 @@
+{
+  "hosts": ["tcp://0.0.0.0:2376"],
+  "tlsverify": true,
+  "tlscacert": "/etc/docker/task-factory/ca.pem",
+  "tlscert": "/etc/docker/task-factory/server-cert.pem",
+  "tlskey": "/etc/docker/task-factory/server-key.pem"
+}

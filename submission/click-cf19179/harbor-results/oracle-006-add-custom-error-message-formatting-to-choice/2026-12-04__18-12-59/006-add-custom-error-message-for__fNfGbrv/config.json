@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission/click-cf19179/harbor/006-add-custom-error-message-formatting-to-choice"
+    },
+    "trial_name": "006-add-custom-error-message-for__fNfGbrv",
+    "trials_dir": "harbor-results/oracle-006-add-custom-error-message-formatting-to-choice/2026-12-04__18-12-59",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "602a5b1a-16f0-4cc0-9d56-0b92479abe67"
+}

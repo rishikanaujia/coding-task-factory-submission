@@ -1,0 +1,34 @@
+# A STAND-IN for the sandbox host, for trying the production stack on one
+# machine and for CI. NOT for production.
+#
+# It is a second Docker daemon, in a container, reached only over TLS with
+# the certificates from make-certs.sh, and sharing no folder with the
+# worker: enough to prove that the product works with a daemon that is not
+# the worker's own. It is not isolation: this container is privileged, so
+# what runs inside it is not kept from the machine it runs on. A real
+# sandbox host is a separate machine (docs/DEPLOYMENT.md).
+#
+#   deploy/sandbox/make-certs.sh host.docker.internal ./sandbox-certs
+#   SANDBOX_CERTS=./sandbox-certs docker compose -f deploy/sandbox/stand-in.compose.yml up -d
+services:
+  sandbox:
+    image: docker:27-dind
+    privileged: true
+    command:
+      - dockerd
+      - --host=tcp://0.0.0.0:2376
+      - --tlsverify
+      - --tlscacert=/certs/ca.pem
+      - --tlscert=/certs/server-cert.pem
+      - --tlskey=/certs/server-key.pem
+    environment:
+      # The image would otherwise make certificates of its own.
+      DOCKER_TLS_CERTDIR: ""
+    volumes:
+      - ${SANDBOX_CERTS:?Set SANDBOX_CERTS to the folder make-certs.sh wrote}/server:/certs:ro
+      - sandbox-data:/var/lib/docker
+    ports:
+      - "127.0.0.1:${SANDBOX_PORT:-2376}:2376"
+
+volumes:
+  sandbox-data:

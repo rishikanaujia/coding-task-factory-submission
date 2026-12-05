@@ -1,0 +1,26 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:10 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 10s
+Results written to 
+harbor-results/nop-003-add-hidden-paramete
+r-to-argument-class/2026-12-04__18-11-16/result.json
+Inspect results by running `harbor view 
+harbor-results/nop-003-add-hidden-paramete
+r-to-argument-class`
+Share results by running `harbor upload 
+harbor-results/nop-003-add-hidden-paramete
+r-to-argument-class/2026-12-04__18-11-16`
+

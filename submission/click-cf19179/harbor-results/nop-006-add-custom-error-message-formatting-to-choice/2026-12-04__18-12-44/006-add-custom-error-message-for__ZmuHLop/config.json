@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "submission/click-cf19179/harbor/006-add-custom-error-message-formatting-to-choice"
+    },
+    "trial_name": "006-add-custom-error-message-for__ZmuHLop",
+    "trials_dir": "harbor-results/nop-006-add-custom-error-message-formatting-to-choice/2026-12-04__18-12-44",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "be38dbfb-1213-4b0e-926e-936791f86bc2"
+}

@@ -1,0 +1,260 @@
+........FFFFFF.......................................................... [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+......................................x................................. [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+..........................................sssssssssssssssssssss......... [ 64%]
+.........ss............................................................. [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+.............s.......................................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+.................                                                        [100%]
+=================================== FAILURES ===================================
+__________________________ test_hidden_default_false ___________________________
+
+    def test_hidden_default_false():
+>       assert click.Argument(["name"]).hidden is False
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Argument' object has no attribute 'hidden'
+
+tests/test_argument_hidden_param.py:5: AttributeError
+__________________________ test_hidden_attribute_true __________________________
+
+    def test_hidden_attribute_true():
+>       assert click.Argument(["name"], hidden=True).hidden is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_argument_hidden_param.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xffff7b77fbc0>
+param_decls = ['name'], required = True, help = None, attrs = {'hidden': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'hidden'
+
+src/click/core.py:3733: TypeError
+____________________ test_hidden_argument_help_record_none _____________________
+
+runner = <click.testing.CliRunner object at 0xffff7b760e90>
+
+    def test_hidden_argument_help_record_none(runner):
+>       arg = click.Argument(["name"], help="SECRETHELPTEXT", hidden=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_argument_hidden_param.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xffff7b760c20>
+param_decls = ['name'], required = True, help = 'SECRETHELPTEXT'
+attrs = {'hidden': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'hidden'
+
+src/click/core.py:3733: TypeError
+_______________________ test_hidden_argument_not_in_help _______________________
+
+runner = <click.testing.CliRunner object at 0xffff7b760350>
+
+    def test_hidden_argument_not_in_help(runner):
+        @click.command()
+>       @click.argument("name", hidden=True, help="SECRETHELPTEXT")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_argument_hidden_param.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xffff7b760530>
+param_decls = ('name',), required = True, help = 'SECRETHELPTEXT'
+attrs = {'hidden': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'hidden'
+
+src/click/core.py:3733: TypeError
+_______________________ test_hidden_argument_still_works _______________________
+
+runner = <click.testing.CliRunner object at 0xffff7b761250>
+
+    def test_hidden_argument_still_works(runner):
+        @click.command()
+>       @click.argument("name", hidden=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_argument_hidden_param.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xffff7b761190>
+param_decls = ('name',), required = True, help = None, attrs = {'hidden': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'hidden'
+
+src/click/core.py:3733: TypeError
+______________ test_only_the_hidden_argument_leaves_the_help_page ______________
+
+runner = <click.testing.CliRunner object at 0xffff7b77e930>
+
+    def test_only_the_hidden_argument_leaves_the_help_page(runner):
+        @click.command()
+        @click.argument("src", help="VISIBLEHELP")
+>       @click.argument("token", hidden=True, help="SECRETHELPTEXT")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_argument_hidden_param.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0xffff7b77fbc0>
+param_decls = ('token',), required = True, help = 'SECRETHELPTEXT'
+attrs = {'hidden': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, help=help, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'hidden'
+
+src/click/core.py:3733: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_argument_hidden_param.py::test_hidden_default_false - Attri...
+FAILED tests/test_argument_hidden_param.py::test_hidden_attribute_true - Type...
+FAILED tests/test_argument_hidden_param.py::test_hidden_argument_help_record_none
+FAILED tests/test_argument_hidden_param.py::test_hidden_argument_not_in_help
+FAILED tests/test_argument_hidden_param.py::test_hidden_argument_still_works
+FAILED tests/test_argument_hidden_param.py::test_only_the_hidden_argument_leaves_the_help_page
+6 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.24s
+reward 0.0: 0 of 6 new tests passed; 0 of 2434 existing tests broken

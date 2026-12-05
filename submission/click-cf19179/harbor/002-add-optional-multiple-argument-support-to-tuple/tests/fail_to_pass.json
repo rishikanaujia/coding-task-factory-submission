@@ -1,0 +1,9 @@
+[
+ "tests.test_tuple_multiple::test_arity_and_info_unchanged",
+ "tests.test_tuple_multiple::test_default_not_multiple",
+ "tests.test_tuple_multiple::test_multiple_bad_item",
+ "tests.test_tuple_multiple::test_multiple_bad_length",
+ "tests.test_tuple_multiple::test_multiple_converts_each",
+ "tests.test_tuple_multiple::test_multiple_empty",
+ "tests.test_tuple_multiple::test_multiple_positional"
+]

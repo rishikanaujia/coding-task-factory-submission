@@ -1,0 +1,145 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+....................................................FFFFFFFFF........... [ 61%]
+.............................................sssssssssssssssssssss...... [ 64%]
+............ss.......................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+................s....................................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+....................                                                     [100%]
+=================================== FAILURES ===================================
+____________________________ test_default_unchanged ____________________________
+
+    def test_default_unchanged():
+        assert click.style("a\n\nb", fg="red") == "\033[31ma\n\nb\033[0m"
+        assert (
+>           click.style("a\n\nb", fg="red", preserve_paragraphs=False)
+            == "\033[31ma\n\nb\033[0m"
+        )
+E       TypeError: style() got an unexpected keyword argument 'preserve_paragraphs'
+
+tests/test_style_paragraphs.py:7: TypeError
+______________________ test_paragraphs_styled_separately _______________________
+
+    def test_paragraphs_styled_separately():
+        assert (
+>           click.style("a\n\nb", fg="red", preserve_paragraphs=True)
+            == "\033[31ma\033[0m\n\n\033[31mb\033[0m"
+        )
+E       TypeError: style() got an unexpected keyword argument 'preserve_paragraphs'
+
+tests/test_style_paragraphs.py:14: TypeError
+_______________________ test_single_newline_stays_inside _______________________
+
+    def test_single_newline_stays_inside():
+        assert (
+>           click.style("a\nb", fg="red", preserve_paragraphs=True)
+            == "\033[31ma\nb\033[0m"
+        )
+E       TypeError: style() got an unexpected keyword argument 'preserve_paragraphs'
+
+tests/test_style_paragraphs.py:21: TypeError
+______________________ test_long_break_preserved_verbatim ______________________
+
+    def test_long_break_preserved_verbatim():
+        assert (
+>           click.style("a\n\n\n\nb", fg="red", preserve_paragraphs=True)
+            == "\033[31ma\033[0m\n\n\n\n\033[31mb\033[0m"
+        )
+E       TypeError: style() got an unexpected keyword argument 'preserve_paragraphs'
+
+tests/test_style_paragraphs.py:28: TypeError
+________________________________ test_no_reset _________________________________
+
+    def test_no_reset():
+        assert (
+>           click.style("a\n\nb", fg="red", reset=False, preserve_paragraphs=True)
+            == "\033[31ma\n\n\033[31mb"
+        )
+E       TypeError: style() got an unexpected keyword argument 'preserve_paragraphs'
+
+tests/test_style_paragraphs.py:35: TypeError
+_______________________ test_leading_and_trailing_breaks _______________________
+
+    def test_leading_and_trailing_breaks():
+        assert (
+>           click.style("\n\na\n\n", fg="red", preserve_paragraphs=True)
+            == "\n\n\033[31ma\033[0m\n\n"
+        )
+E       TypeError: style() got an unexpected keyword argument 'preserve_paragraphs'
+
+tests/test_style_paragraphs.py:42: TypeError
+____________________________ test_empty_and_non_str ____________________________
+
+    def test_empty_and_non_str():
+>       assert click.style("", fg="red", preserve_paragraphs=True) == "\033[31m\033[0m"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: style() got an unexpected keyword argument 'preserve_paragraphs'
+
+tests/test_style_paragraphs.py:48: TypeError
+___________________________ test_unstyled_paragraphs ___________________________
+
+    def test_unstyled_paragraphs():
+        assert (
+>           click.style("a\n\nb", preserve_paragraphs=True)
+            == "a\033[0m\n\nb\033[0m"
+        )
+E       TypeError: style() got an unexpected keyword argument 'preserve_paragraphs'
+
+tests/test_style_paragraphs.py:56: TypeError
+_____________________________ test_secho_forwards ______________________________
+
+runner = <click.testing.CliRunner object at 0xffff8710a6c0>
+
+    def test_secho_forwards(runner):
+        @click.command()
+        def cli():
+            click.secho("a\n\nb", fg="red", preserve_paragraphs=True)
+    
+        result = runner.invoke(cli, color=True)
+>       assert result.output == "\033[31ma\033[0m\n\n\033[31mb\033[0m\n"
+E       AssertionError: assert '' == '\x1b[31ma\x1...31mb\x1b[0m\n'
+E         
+E         - [31ma[0m
+E         - 
+E         - [31mb[0m
+
+tests/test_style_paragraphs.py:67: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_style_paragraphs.py::test_default_unchanged - TypeError: st...
+FAILED tests/test_style_paragraphs.py::test_paragraphs_styled_separately - Ty...
+FAILED tests/test_style_paragraphs.py::test_single_newline_stays_inside - Typ...
+FAILED tests/test_style_paragraphs.py::test_long_break_preserved_verbatim - T...
+FAILED tests/test_style_paragraphs.py::test_no_reset - TypeError: style() got...
+FAILED tests/test_style_paragraphs.py::test_leading_and_trailing_breaks - Typ...
+FAILED tests/test_style_paragraphs.py::test_empty_and_non_str - TypeError: st...
+FAILED tests/test_style_paragraphs.py::test_unstyled_paragraphs - TypeError: ...
+FAILED tests/test_style_paragraphs.py::test_secho_forwards - AssertionError: ...
+9 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.11s
+reward 0.0: 0 of 9 new tests passed; 0 of 2434 existing tests broken

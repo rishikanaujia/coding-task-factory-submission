@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-04__18-11-46",
+    "jobs_dir": "harbor-results/nop-004-support-case-insensitive-matching-in-path-type",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "submission/click-cf19179/harbor/004-support-case-insensitive-matching-in-path-type"
+        }
+    ]
+}

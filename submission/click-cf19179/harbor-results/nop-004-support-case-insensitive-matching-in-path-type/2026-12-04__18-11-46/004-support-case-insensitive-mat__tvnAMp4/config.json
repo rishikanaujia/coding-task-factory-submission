@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "submission/click-cf19179/harbor/004-support-case-insensitive-matching-in-path-type"
+    },
+    "trial_name": "004-support-case-insensitive-mat__tvnAMp4",
+    "trials_dir": "harbor-results/nop-004-support-case-insensitive-matching-in-path-type/2026-12-04__18-11-46",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "1c8b0453-17ba-4d16-bc1c-8b739e2a63ed"
+}

@@ -1,0 +1,11 @@
+[
+ "tests.test_style_paragraphs::test_default_unchanged",
+ "tests.test_style_paragraphs::test_empty_and_non_str",
+ "tests.test_style_paragraphs::test_leading_and_trailing_breaks",
+ "tests.test_style_paragraphs::test_long_break_preserved_verbatim",
+ "tests.test_style_paragraphs::test_no_reset",
+ "tests.test_style_paragraphs::test_paragraphs_styled_separately",
+ "tests.test_style_paragraphs::test_secho_forwards",
+ "tests.test_style_paragraphs::test_single_newline_stays_inside",
+ "tests.test_style_paragraphs::test_unstyled_paragraphs"
+]

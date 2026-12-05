@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "harbor-results/oracle-005-add-show-default-on-error-parameter-to-option",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "submission/click-cf19179/harbor/005-add-show-default-on-error-parameter-to-option"
+        }
+    ]
+}

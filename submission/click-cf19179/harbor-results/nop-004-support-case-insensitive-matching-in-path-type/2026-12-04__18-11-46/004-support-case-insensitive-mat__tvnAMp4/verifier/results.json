@@ -1,0 +1,20 @@
+{
+ "reward": 0.0,
+ "new_tests": 11,
+ "new_tests_passed": 0,
+ "new_tests_not_passed": {
+  "tests.test_path_case_insensitive::test_bytes_input": "failed",
+  "tests.test_path_case_insensitive::test_dash_allowed": "failed",
+  "tests.test_path_case_insensitive::test_default_is_false": "failed",
+  "tests.test_path_case_insensitive::test_dir_okay_false_checked": "failed",
+  "tests.test_path_case_insensitive::test_file_okay_false_checked": "failed",
+  "tests.test_path_case_insensitive::test_info_dict_unchanged": "failed",
+  "tests.test_path_case_insensitive::test_matches_file_with_different_case": "failed",
+  "tests.test_path_case_insensitive::test_matches_nested_components": "failed",
+  "tests.test_path_case_insensitive::test_missing_still_fails": "failed",
+  "tests.test_path_case_insensitive::test_missing_without_exists_returned_unchanged": "failed",
+  "tests.test_path_case_insensitive::test_path_type": "failed"
+ },
+ "existing_tests": 2435,
+ "existing_tests_broken": {}
+}

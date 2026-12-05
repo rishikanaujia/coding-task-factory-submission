@@ -1,0 +1,8 @@
+[
+ "tests.test_argument_hidden_param::test_hidden_argument_help_record_none",
+ "tests.test_argument_hidden_param::test_hidden_argument_not_in_help",
+ "tests.test_argument_hidden_param::test_hidden_argument_still_works",
+ "tests.test_argument_hidden_param::test_hidden_attribute_true",
+ "tests.test_argument_hidden_param::test_hidden_default_false",
+ "tests.test_argument_hidden_param::test_only_the_hidden_argument_leaves_the_help_page"
+]

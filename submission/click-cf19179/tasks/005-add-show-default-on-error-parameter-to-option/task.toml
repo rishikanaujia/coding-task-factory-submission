@@ -1,0 +1,35 @@
+[task]
+format_version = 1
+id = "005-add-show-default-on-error-parameter-to-option"
+title = "Add show_default_on_error parameter to Option"
+type = "behaviour_change"
+size = "small"
+area = "src/click/core.py"
+summary = "Add a show_default_on_error parameter to Option that, when a user's value for the option cannot be converted to its type, adds the option's default value to the error message."
+
+[repository]
+name = "click"
+source = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+
+[environment]
+runner = "docker"
+image = "task-factory/click:cf19179e8e2f-70914cb5"
+python_version = "3.12"
+install_cmd = "python -m pip install --quiet --upgrade pip && python -m pip install --quiet -e . && python -m pip install --quiet --group tests && python -m pip install --quiet pytest"
+test_cmd = "python -m pytest"
+
+[tests]
+files = [
+    "tests/test_show_default_on_error.py",
+]
+fail_to_pass = [
+    "tests.test_show_default_on_error::test_attribute_stored",
+    "tests.test_show_default_on_error::test_default_shown_on_error",
+    "tests.test_show_default_on_error::test_no_default_no_suffix",
+    "tests.test_show_default_on_error::test_valid_value_unaffected",
+]
+pass_to_pass = [
+    "tests.test_show_default_on_error::test_not_shown_by_default",
+]
+existing_count = 2434

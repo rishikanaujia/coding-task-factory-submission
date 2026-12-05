@@ -1,0 +1,8 @@
+{
+ "reward": 1.0,
+ "new_tests": 9,
+ "new_tests_passed": 9,
+ "new_tests_not_passed": {},
+ "existing_tests": 2434,
+ "existing_tests_broken": {}
+}

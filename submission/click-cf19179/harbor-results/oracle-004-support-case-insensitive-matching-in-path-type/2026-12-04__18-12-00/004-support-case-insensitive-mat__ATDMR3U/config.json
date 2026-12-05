@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission/click-cf19179/harbor/004-support-case-insensitive-matching-in-path-type"
+    },
+    "trial_name": "004-support-case-insensitive-mat__ATDMR3U",
+    "trials_dir": "harbor-results/oracle-004-support-case-insensitive-matching-in-path-type/2026-12-04__18-12-00",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b4794406-4ee2-4a71-af35-86b5d781ba34"
+}

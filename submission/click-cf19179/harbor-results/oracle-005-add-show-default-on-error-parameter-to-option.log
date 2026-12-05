@@ -1,0 +1,26 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:10 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 10s
+Results written to 
+harbor-results/oracle-005-add-show-default
+-on-error-parameter-to-option/2026-12-04__18-12-30/result.json
+Inspect results by running `harbor view 
+harbor-results/oracle-005-add-show-default
+-on-error-parameter-to-option`
+Share results by running `harbor upload 
+harbor-results/oracle-005-add-show-default
+-on-error-parameter-to-option/2026-12-04__18-12-30`
+

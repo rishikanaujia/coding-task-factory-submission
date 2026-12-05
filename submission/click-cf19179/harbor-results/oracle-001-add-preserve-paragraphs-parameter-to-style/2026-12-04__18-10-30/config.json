@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "harbor-results/oracle-001-add-preserve-paragraphs-parameter-to-style",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "submission/click-cf19179/harbor/001-add-preserve-paragraphs-parameter-to-style"
+        }
+    ]
+}

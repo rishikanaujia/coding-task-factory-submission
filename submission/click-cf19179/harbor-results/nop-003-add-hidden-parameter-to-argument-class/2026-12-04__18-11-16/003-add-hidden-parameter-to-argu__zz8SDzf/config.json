@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "submission/click-cf19179/harbor/003-add-hidden-parameter-to-argument-class"
+    },
+    "trial_name": "003-add-hidden-parameter-to-argu__zz8SDzf",
+    "trials_dir": "harbor-results/nop-003-add-hidden-parameter-to-argument-class/2026-12-04__18-11-16",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7e55dad6-6409-453d-b441-e1850c1f9de3"
+}

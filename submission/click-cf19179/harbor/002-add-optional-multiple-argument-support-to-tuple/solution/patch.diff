@@ -1,0 +1,39 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..e542b9a 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1267,10 +1267,18 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+     This can be selected by using a Python tuple literal as a type.
+ 
+     :param types: a list of types that should be used for the tuple items.
++    :param multiple: if true, :meth:`convert` accepts an iterable of
++        sequences, each converted with the same pattern, and returns a
++        tuple of tuples.
+     """
+ 
+-    def __init__(self, types: cabc.Sequence[type[t.Any] | ParamType[t.Any]]) -> None:
++    def __init__(
++        self,
++        types: cabc.Sequence[type[t.Any] | ParamType[t.Any]],
++        multiple: bool = False,
++    ) -> None:
+         self.types: cabc.Sequence[ParamType[t.Any]] = [convert_type(ty) for ty in types]
++        self.multiple = multiple
+ 
+     def to_info_dict(self) -> TupleInfoDict:
+         return {
+@@ -1288,6 +1296,14 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+ 
+     def convert(
+         self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> tuple[t.Any, ...]:
++        if self.multiple:
++            return tuple(self._convert_one(v, param, ctx) for v in value)
++
++        return self._convert_one(value, param, ctx)
++
++    def _convert_one(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
+     ) -> tuple[t.Any, ...]:
+         len_type = len(self.types)
+         len_value = len(value)

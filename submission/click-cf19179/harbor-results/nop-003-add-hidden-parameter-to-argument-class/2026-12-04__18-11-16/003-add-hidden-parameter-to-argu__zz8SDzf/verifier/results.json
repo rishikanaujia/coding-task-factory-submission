@@ -1,0 +1,15 @@
+{
+ "reward": 0.0,
+ "new_tests": 6,
+ "new_tests_passed": 0,
+ "new_tests_not_passed": {
+  "tests.test_argument_hidden_param::test_hidden_argument_help_record_none": "failed",
+  "tests.test_argument_hidden_param::test_hidden_argument_not_in_help": "failed",
+  "tests.test_argument_hidden_param::test_hidden_argument_still_works": "failed",
+  "tests.test_argument_hidden_param::test_hidden_attribute_true": "failed",
+  "tests.test_argument_hidden_param::test_hidden_default_false": "failed",
+  "tests.test_argument_hidden_param::test_only_the_hidden_argument_leaves_the_help_page": "failed"
+ },
+ "existing_tests": 2434,
+ "existing_tests_broken": {}
+}

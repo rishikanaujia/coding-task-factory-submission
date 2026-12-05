@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-04__18-12-00",
+    "jobs_dir": "harbor-results/oracle-004-support-case-insensitive-matching-in-path-type",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "submission/click-cf19179/harbor/004-support-case-insensitive-matching-in-path-type"
+        }
+    ]
+}

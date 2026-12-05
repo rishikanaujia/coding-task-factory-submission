@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-04__18-10-46",
+    "jobs_dir": "harbor-results/nop-002-add-optional-multiple-argument-support-to-tuple",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "submission/click-cf19179/harbor/002-add-optional-multiple-argument-support-to-tuple"
+        }
+    ]
+}

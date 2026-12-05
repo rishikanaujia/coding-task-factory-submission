@@ -1,0 +1,33 @@
+schema_version = "1.4"
+
+[task]
+name = "task-factory/click-004-support-case-insensitive-matching-in-path-type"
+version = "1.0.0"
+description = "Support case_insensitive matching in Path type"
+
+[metadata]
+repository = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+task_id = "004-support-case-insensitive-matching-in-path-type"
+title = "Support case_insensitive matching in Path type"
+type = "feature"
+size = "small"
+area = "src/click/types.py"
+language = "python"
+test_runner = "pytest"
+test_cmd = "python -m pytest"
+test_id_format = "junit: <classname>::<name>"
+made_by = "Task Factory"
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 1800.0
+os = "linux"

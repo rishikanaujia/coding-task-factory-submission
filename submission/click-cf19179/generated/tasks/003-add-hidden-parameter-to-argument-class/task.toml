@@ -1,0 +1,34 @@
+[task]
+format_version = 1
+id = "003-add-hidden-parameter-to-argument-class"
+title = "Add hidden parameter to Argument class"
+type = "feature"
+size = "small"
+area = "src/click/core.py"
+summary = "Add a hidden parameter to the Argument class constructor that, when set to True, prevents the argument from appearing in help text, matching the existing hidden parameter functionality on Option."
+
+[repository]
+name = "click"
+source = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+
+[environment]
+runner = "docker"
+image = "task-factory/click:cf19179e8e2f-11e906eb"
+python_version = "3.12"
+install_cmd = "python -m pip install --quiet --upgrade pip && python -m pip install --quiet -e . && python -m pip install --quiet --group tests && python -m pip install --quiet pytest"
+test_cmd = "python -m pytest"
+
+[tests]
+files = [
+    "tests/test_argument_hidden_param.py",
+]
+fail_to_pass = [
+    "tests.test_argument_hidden_param::test_hidden_argument_help_record_none",
+    "tests.test_argument_hidden_param::test_hidden_argument_not_in_help",
+    "tests.test_argument_hidden_param::test_hidden_argument_still_works",
+    "tests.test_argument_hidden_param::test_hidden_attribute_true",
+    "tests.test_argument_hidden_param::test_hidden_default_false",
+]
+pass_to_pass = []
+existing_count = 2410

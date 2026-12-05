@@ -1,0 +1,16 @@
+{
+ "reward": 0.0,
+ "new_tests": 7,
+ "new_tests_passed": 0,
+ "new_tests_not_passed": {
+  "tests.test_tuple_multiple::test_arity_and_info_unchanged": "failed",
+  "tests.test_tuple_multiple::test_default_not_multiple": "failed",
+  "tests.test_tuple_multiple::test_multiple_bad_item": "failed",
+  "tests.test_tuple_multiple::test_multiple_bad_length": "failed",
+  "tests.test_tuple_multiple::test_multiple_converts_each": "failed",
+  "tests.test_tuple_multiple::test_multiple_empty": "failed",
+  "tests.test_tuple_multiple::test_multiple_positional": "failed"
+ },
+ "existing_tests": 2435,
+ "existing_tests_broken": {}
+}

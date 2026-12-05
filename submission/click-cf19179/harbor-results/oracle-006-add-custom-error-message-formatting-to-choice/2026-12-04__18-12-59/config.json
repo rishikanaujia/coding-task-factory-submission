@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "harbor-results/oracle-006-add-custom-error-message-formatting-to-choice",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "submission/click-cf19179/harbor/006-add-custom-error-message-formatting-to-choice"
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "submission/click-cf19179/harbor/001-add-preserve-paragraphs-parameter-to-style"
+    },
+    "trial_name": "001-add-preserve-paragraphs-para__GzWLMde",
+    "trials_dir": "harbor-results/nop-001-add-preserve-paragraphs-parameter-to-style/2026-12-04__18-10-10",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b0b911b4-591a-4ad7-8599-3a91a9d1a50a"
+}

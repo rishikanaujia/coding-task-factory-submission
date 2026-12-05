@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission/click-cf19179/harbor/001-add-preserve-paragraphs-parameter-to-style"
+    },
+    "trial_name": "001-add-preserve-paragraphs-para__h48hLWN",
+    "trials_dir": "harbor-results/oracle-001-add-preserve-paragraphs-parameter-to-style/2026-12-04__18-10-30",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ab00c54a-36b7-46ce-ad15-b048920dbb81"
+}

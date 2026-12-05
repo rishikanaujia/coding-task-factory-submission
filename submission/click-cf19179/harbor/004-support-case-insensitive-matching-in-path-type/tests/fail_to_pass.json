@@ -1,0 +1,13 @@
+[
+ "tests.test_path_case_insensitive::test_bytes_input",
+ "tests.test_path_case_insensitive::test_dash_allowed",
+ "tests.test_path_case_insensitive::test_default_is_false",
+ "tests.test_path_case_insensitive::test_dir_okay_false_checked",
+ "tests.test_path_case_insensitive::test_file_okay_false_checked",
+ "tests.test_path_case_insensitive::test_info_dict_unchanged",
+ "tests.test_path_case_insensitive::test_matches_file_with_different_case",
+ "tests.test_path_case_insensitive::test_matches_nested_components",
+ "tests.test_path_case_insensitive::test_missing_still_fails",
+ "tests.test_path_case_insensitive::test_missing_without_exists_returned_unchanged",
+ "tests.test_path_case_insensitive::test_path_type"
+]

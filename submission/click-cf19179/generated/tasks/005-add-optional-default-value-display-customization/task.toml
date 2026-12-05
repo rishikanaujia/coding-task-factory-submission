@@ -1,0 +1,35 @@
+[task]
+format_version = 1
+id = "005-add-optional-default-value-display-customization"
+title = "Add optional default value display customization to Option"
+type = "behaviour_change"
+size = "small"
+area = "src/click/core.py"
+summary = "Add a show_default_on_error parameter to the Option class that controls whether the default value should be shown in error messages when a user provides an invalid value, allowing more precise control over help messaging."
+
+[repository]
+name = "click"
+source = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+
+[environment]
+runner = "docker"
+image = "task-factory/click:cf19179e8e2f-11e906eb"
+python_version = "3.12"
+install_cmd = "python -m pip install --quiet --upgrade pip && python -m pip install --quiet -e . && python -m pip install --quiet --group tests && python -m pip install --quiet pytest"
+test_cmd = "python -m pytest"
+
+[tests]
+files = [
+    "tests/test_show_default_on_error.py",
+]
+fail_to_pass = [
+    "tests.test_show_default_on_error::test_attribute_stored",
+    "tests.test_show_default_on_error::test_default_shown_on_error",
+    "tests.test_show_default_on_error::test_no_default_no_suffix",
+    "tests.test_show_default_on_error::test_valid_value_unaffected",
+]
+pass_to_pass = [
+    "tests.test_show_default_on_error::test_not_shown_by_default",
+]
+existing_count = 2410

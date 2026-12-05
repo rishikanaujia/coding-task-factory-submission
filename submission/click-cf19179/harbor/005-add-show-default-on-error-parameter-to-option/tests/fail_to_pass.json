@@ -1,0 +1,6 @@
+[
+ "tests.test_show_default_on_error::test_attribute_stored",
+ "tests.test_show_default_on_error::test_default_shown_on_error",
+ "tests.test_show_default_on_error::test_no_default_no_suffix",
+ "tests.test_show_default_on_error::test_valid_value_unaffected"
+]

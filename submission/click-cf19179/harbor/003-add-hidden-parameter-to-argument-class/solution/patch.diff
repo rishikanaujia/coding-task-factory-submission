@@ -1,0 +1,82 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..e65185d 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1312,11 +1312,17 @@ class Command:
+         with no help does. That keeps the section an exhaustive list of the
+         positional arguments, matching the usage line.
+         """
+-        args = [param for param in self.get_params(ctx) if isinstance(param, Argument)]
++        args = [
++            param
++            for param in self.get_params(ctx)
++            if isinstance(param, Argument) and not param.hidden
++        ]
++
++        rows = [row for arg in args if (row := arg.get_help_record(ctx)) is not None]
+ 
+-        if any(arg.help is not None for arg in args):
++        if rows and any(arg.help is not None for arg in args):
+             with formatter.section(_("Positional arguments")):
+-                formatter.write_dl([arg.get_help_record(ctx) for arg in args])
++                formatter.write_dl(rows)
+ 
+     def format_epilog(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes the epilog into the formatter if it exists."""
+@@ -3703,6 +3709,11 @@ class Argument(Parameter):
+     All parameters are passed onwards to the constructor of :class:`Parameter`.
+ 
+     :param help: the help string.
++    :param hidden: hide this argument from the help page. It is still
++        shown in the usage line, and still parsed like any other argument.
++
++    .. versionchanged:: 8.6
++        Added the ``hidden`` parameter.
+ 
+     .. versionchanged:: 8.5.0
+         Added the ``help`` parameter.
+@@ -3715,6 +3726,7 @@ class Argument(Parameter):
+         param_decls: cabc.Sequence[str],
+         required: bool | None = None,
+         help: str | None = None,
++        hidden: bool = False,
+         **attrs: t.Any,
+     ) -> None:
+         # Auto-detect the requirement status of the argument if not explicitly set.
+@@ -3731,6 +3743,7 @@ class Argument(Parameter):
+             raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+ 
+         super().__init__(param_decls, required=required, help=help, **attrs)
++        self.hidden = hidden
+ 
+     @property
+     def human_readable_name(self) -> str:
+@@ -3779,17 +3792,23 @@ class Argument(Parameter):
+     def get_usage_pieces(self, ctx: Context) -> list[str]:
+         return [self.make_metavar(ctx)]
+ 
+-    def get_help_record(self, ctx: Context) -> tuple[str, str]:
+-        """Returns the argument's help row: its metavar and its help text.
++    def get_help_record(self, ctx: Context) -> tuple[str, str] | None:
++        """Returns the argument's help row: its metavar and its help text, or
++        ``None`` if the argument is :attr:`hidden`.
++
++        An argument that is not hidden always gets a row, an undocumented one
++        with an empty description.
+ 
+-        Unlike :meth:`Option.get_help_record`, this never returns ``None``. An
+-        argument cannot be hidden, so an undocumented one still gets a row, with
+-        an empty description.
++        .. versionchanged:: 8.6
++            Returns ``None`` for a hidden argument.
+ 
+         .. versionchanged:: 8.5.1
+             Always returns a tuple. It used to return ``None`` when ``help`` was
+             not set.
+         """
++        if self.hidden:
++            return None
++
+         return self.make_metavar(ctx), self.help or ""
+ 
+     def get_error_hint(self, ctx: Context | None) -> str:

@@ -1,0 +1,103 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+....................................sssssssssssssssssssss............... [ 64%]
+...ss................................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+.......s...........F.FFFFFF............................................. [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...................                                                      [100%]
+=================================== FAILURES ===================================
+__________________________ test_default_not_multiple ___________________________
+
+    def test_default_not_multiple():
+        t = Tuple([int, str])
+>       assert t.multiple is False
+               ^^^^^^^^^^
+E       AttributeError: 'Tuple' object has no attribute 'multiple'
+
+tests/test_tuple_multiple.py:9: AttributeError
+_________________________ test_multiple_converts_each __________________________
+
+    def test_multiple_converts_each():
+>       t = Tuple([int, str], multiple=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Tuple.__init__() got an unexpected keyword argument 'multiple'
+
+tests/test_tuple_multiple.py:21: TypeError
+___________________________ test_multiple_positional ___________________________
+
+    def test_multiple_positional():
+>       assert Tuple([int], True).multiple is True
+               ^^^^^^^^^^^^^^^^^^
+E       TypeError: Tuple.__init__() takes 2 positional arguments but 3 were given
+
+tests/test_tuple_multiple.py:28: TypeError
+_____________________________ test_multiple_empty ______________________________
+
+    def test_multiple_empty():
+>       assert Tuple([int, str], multiple=True).convert([], None, None) == ()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Tuple.__init__() got an unexpected keyword argument 'multiple'
+
+tests/test_tuple_multiple.py:32: TypeError
+___________________________ test_multiple_bad_length ___________________________
+
+    def test_multiple_bad_length():
+>       t = Tuple([int, str], multiple=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Tuple.__init__() got an unexpected keyword argument 'multiple'
+
+tests/test_tuple_multiple.py:36: TypeError
+____________________________ test_multiple_bad_item ____________________________
+
+    def test_multiple_bad_item():
+>       t = Tuple([int, str], multiple=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Tuple.__init__() got an unexpected keyword argument 'multiple'
+
+tests/test_tuple_multiple.py:42: TypeError
+________________________ test_arity_and_info_unchanged _________________________
+
+    def test_arity_and_info_unchanged():
+>       t = Tuple([int, str], multiple=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Tuple.__init__() got an unexpected keyword argument 'multiple'
+
+tests/test_tuple_multiple.py:48: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_tuple_multiple.py::test_default_not_multiple - AttributeErr...
+FAILED tests/test_tuple_multiple.py::test_multiple_converts_each - TypeError:...
+FAILED tests/test_tuple_multiple.py::test_multiple_positional - TypeError: Tu...
+FAILED tests/test_tuple_multiple.py::test_multiple_empty - TypeError: Tuple._...
+FAILED tests/test_tuple_multiple.py::test_multiple_bad_length - TypeError: Tu...
+FAILED tests/test_tuple_multiple.py::test_multiple_bad_item - TypeError: Tupl...
+FAILED tests/test_tuple_multiple.py::test_arity_and_info_unchanged - TypeErro...
+7 failed, 2435 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.29s
+reward 0.0: 0 of 7 new tests passed; 0 of 2435 existing tests broken

@@ -1,0 +1,538 @@
+{
+  "format_version": 1,
+  "run_id": "run_20261204_085656",
+  "started_at": "2026-12-04T08:56:56+00:00",
+  "duration_s": 459.6,
+  "repository": {
+    "name": "click",
+    "source": "https://github.com/pallets/click.git",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+  },
+  "environment": {
+    "runner": "docker",
+    "image": "task-factory/click:cf19179e8e2f-11e906eb",
+    "python_version": "3.12",
+    "install_cmd": "python -m pip install --quiet --upgrade pip && python -m pip install --quiet -e . && python -m pip install --quiet --group tests && python -m pip install --quiet pytest",
+    "test_cmd": "python -m pytest"
+  },
+  "baseline": {
+    "runs": 2,
+    "reliably_passing": 2410,
+    "failing": 24,
+    "flaky": 0
+  },
+  "limits": {
+    "types": [
+      "feature",
+      "behaviour_change"
+    ],
+    "sizes": []
+  },
+  "counts": {
+    "requested": 6,
+    "proposed": 9,
+    "dropped_as_duplicate": 0,
+    "dropped_as_invalid": 0,
+    "attempted": 6,
+    "accepted": 6,
+    "rejected": 0
+  },
+  "dropped": {
+    "duplicate": [],
+    "invalid": []
+  },
+  "spread": {
+    "accepted": {
+      "type": {
+        "behaviour_change": 2,
+        "feature": 4
+      },
+      "size": {
+        "medium": 1,
+        "small": 5
+      },
+      "area": {
+        "src/click/core.py": 2,
+        "src/click/termui.py": 1,
+        "src/click/types.py": 3
+      }
+    },
+    "attempted": {
+      "type": {
+        "behaviour_change": 2,
+        "feature": 4
+      },
+      "size": {
+        "medium": 1,
+        "small": 5
+      },
+      "area": {
+        "src/click/core.py": 2,
+        "src/click/termui.py": 1,
+        "src/click/types.py": 3
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "001-add-preserve-paragraphs-parameter-to-style",
+      "title": "Add preserve_paragraphs parameter to style function",
+      "type": "feature",
+      "size": "small",
+      "area": "src/click/termui.py",
+      "status": "accepted",
+      "attempts": 1,
+      "attempt_failures": [],
+      "reason": "",
+      "duration_s": 53.4,
+      "files_changed": 1,
+      "lines_changed": 20,
+      "max_similarity": 0.13,
+      "fail_to_pass": 9,
+      "pass_to_pass": 0,
+      "package": "tasks/001-add-preserve-paragraphs-parameter-to-style",
+      "checks": [
+        {
+          "name": "patch_applies",
+          "passed": true,
+          "hard": true,
+          "detail": "The reference patch applies cleanly to the base commit."
+        },
+        {
+          "name": "new_tests_pass_with_patch",
+          "passed": true,
+          "hard": true,
+          "detail": "All 9 new tests pass with the reference patch."
+        },
+        {
+          "name": "new_tests_fail_without_patch",
+          "passed": true,
+          "hard": true,
+          "detail": "9 new tests fail on the original code and pass with the patch; 0 pass either way."
+        },
+        {
+          "name": "existing_tests_still_pass",
+          "passed": true,
+          "hard": true,
+          "detail": "All 2410 reliably passing existing tests still pass with the patch."
+        },
+        {
+          "name": "new_tests_stable_across_runs",
+          "passed": true,
+          "hard": true,
+          "detail": "New tests gave identical results across 2 runs."
+        },
+        {
+          "name": "instruction_has_no_solution_code",
+          "passed": true,
+          "hard": true,
+          "detail": "The requirement does not repeat the solution's code."
+        },
+        {
+          "name": "partial_patch",
+          "passed": true,
+          "hard": false,
+          "detail": "Leaving out any one of the 2 hunks tested makes at least one new test fail. 1 more only touch comments, docstrings or typing stubs and were not tested."
+        },
+        {
+          "name": "blind_solve",
+          "passed": true,
+          "hard": false,
+          "detail": "A solver given only the requirement passed all 9 new tests without breaking an existing one."
+        }
+      ]
+    },
+    {
+      "id": "002-add-optional-multiple-argument-support-to-tuple",
+      "title": "Add optional multiple argument support to Tuple type",
+      "type": "behaviour_change",
+      "size": "small",
+      "area": "src/click/types.py",
+      "status": "accepted",
+      "attempts": 1,
+      "attempt_failures": [],
+      "reason": "",
+      "duration_s": 40.3,
+      "files_changed": 1,
+      "lines_changed": 18,
+      "max_similarity": 0.12,
+      "fail_to_pass": 7,
+      "pass_to_pass": 1,
+      "package": "tasks/002-add-optional-multiple-argument-support-to-tuple",
+      "checks": [
+        {
+          "name": "patch_applies",
+          "passed": true,
+          "hard": true,
+          "detail": "The reference patch applies cleanly to the base commit."
+        },
+        {
+          "name": "new_tests_pass_with_patch",
+          "passed": true,
+          "hard": true,
+          "detail": "All 8 new tests pass with the reference patch."
+        },
+        {
+          "name": "new_tests_fail_without_patch",
+          "passed": true,
+          "hard": true,
+          "detail": "7 new tests fail on the original code and pass with the patch; 1 pass either way."
+        },
+        {
+          "name": "existing_tests_still_pass",
+          "passed": true,
+          "hard": true,
+          "detail": "All 2410 reliably passing existing tests still pass with the patch."
+        },
+        {
+          "name": "new_tests_stable_across_runs",
+          "passed": true,
+          "hard": true,
+          "detail": "New tests gave identical results across 2 runs."
+        },
+        {
+          "name": "instruction_has_no_solution_code",
+          "passed": true,
+          "hard": true,
+          "detail": "The requirement does not repeat the solution's code."
+        },
+        {
+          "name": "partial_patch",
+          "passed": true,
+          "hard": false,
+          "detail": "Leaving out any one of the 2 hunks tested makes at least one new test fail."
+        },
+        {
+          "name": "blind_solve",
+          "passed": true,
+          "hard": false,
+          "detail": "A solver given only the requirement passed all 8 new tests without breaking an existing one."
+        }
+      ]
+    },
+    {
+      "id": "003-add-hidden-parameter-to-argument-class",
+      "title": "Add hidden parameter to Argument class",
+      "type": "feature",
+      "size": "small",
+      "area": "src/click/core.py",
+      "status": "accepted",
+      "attempts": 3,
+      "attempt_failures": [
+        [
+          "edit 2 (src/click/core.py): old_text was not found in the file. It must be copied exactly, including indentation"
+        ],
+        [
+          "new_tests_pass_with_patch"
+        ]
+      ],
+      "reason": "",
+      "duration_s": 119.8,
+      "files_changed": 1,
+      "lines_changed": 7,
+      "max_similarity": 0.12,
+      "fail_to_pass": 5,
+      "pass_to_pass": 0,
+      "package": "tasks/003-add-hidden-parameter-to-argument-class",
+      "checks": [
+        {
+          "name": "patch_applies",
+          "passed": true,
+          "hard": true,
+          "detail": "The reference patch applies cleanly to the base commit."
+        },
+        {
+          "name": "new_tests_pass_with_patch",
+          "passed": true,
+          "hard": true,
+          "detail": "All 5 new tests pass with the reference patch."
+        },
+        {
+          "name": "new_tests_fail_without_patch",
+          "passed": true,
+          "hard": true,
+          "detail": "5 new tests fail on the original code and pass with the patch; 0 pass either way."
+        },
+        {
+          "name": "existing_tests_still_pass",
+          "passed": true,
+          "hard": true,
+          "detail": "All 2410 reliably passing existing tests still pass with the patch."
+        },
+        {
+          "name": "new_tests_stable_across_runs",
+          "passed": true,
+          "hard": true,
+          "detail": "New tests gave identical results across 2 runs."
+        },
+        {
+          "name": "instruction_has_no_solution_code",
+          "passed": true,
+          "hard": true,
+          "detail": "The requirement does not repeat the solution's code."
+        },
+        {
+          "name": "partial_patch",
+          "passed": true,
+          "hard": false,
+          "detail": "Leaving out any one of the 2 hunks tested makes at least one new test fail."
+        },
+        {
+          "name": "blind_solve",
+          "passed": false,
+          "hard": false,
+          "detail": "With the solver's change, 1 of 5 new tests do not pass: tests.test_argument_hidden_param::test_hidden_argument_not_in_help. The requirement may leave out something the tests depend on, or the solver may have erred."
+        }
+      ]
+    },
+    {
+      "id": "004-support-case-insensitive-matching-in-path-type",
+      "title": "Support case_insensitive matching in Path type",
+      "type": "feature",
+      "size": "small",
+      "area": "src/click/types.py",
+      "status": "accepted",
+      "attempts": 1,
+      "attempt_failures": [],
+      "reason": "",
+      "duration_s": 77.6,
+      "files_changed": 1,
+      "lines_changed": 56,
+      "max_similarity": 0.1,
+      "fail_to_pass": 11,
+      "pass_to_pass": 1,
+      "package": "tasks/004-support-case-insensitive-matching-in-path-type",
+      "checks": [
+        {
+          "name": "patch_applies",
+          "passed": true,
+          "hard": true,
+          "detail": "The reference patch applies cleanly to the base commit."
+        },
+        {
+          "name": "new_tests_pass_with_patch",
+          "passed": true,
+          "hard": true,
+          "detail": "All 12 new tests pass with the reference patch."
+        },
+        {
+          "name": "new_tests_fail_without_patch",
+          "passed": true,
+          "hard": true,
+          "detail": "11 new tests fail on the original code and pass with the patch; 1 pass either way."
+        },
+        {
+          "name": "existing_tests_still_pass",
+          "passed": true,
+          "hard": true,
+          "detail": "All 2410 reliably passing existing tests still pass with the patch."
+        },
+        {
+          "name": "new_tests_stable_across_runs",
+          "passed": true,
+          "hard": true,
+          "detail": "New tests gave identical results across 2 runs."
+        },
+        {
+          "name": "instruction_has_no_solution_code",
+          "passed": true,
+          "hard": true,
+          "detail": "The requirement does not repeat the solution's code."
+        },
+        {
+          "name": "partial_patch",
+          "passed": true,
+          "hard": false,
+          "detail": "Leaving out any one of the 3 hunks tested makes at least one new test fail. 1 more only touch comments, docstrings or typing stubs and were not tested."
+        },
+        {
+          "name": "blind_solve",
+          "passed": true,
+          "hard": false,
+          "detail": "A solver given only the requirement passed all 12 new tests without breaking an existing one."
+        }
+      ]
+    },
+    {
+      "id": "005-add-optional-default-value-display-customization",
+      "title": "Add optional default value display customization to Option",
+      "type": "behaviour_change",
+      "size": "small",
+      "area": "src/click/core.py",
+      "status": "accepted",
+      "attempts": 1,
+      "attempt_failures": [],
+      "reason": "",
+      "duration_s": 54.7,
+      "files_changed": 1,
+      "lines_changed": 19,
+      "max_similarity": 0.17,
+      "fail_to_pass": 4,
+      "pass_to_pass": 1,
+      "package": "tasks/005-add-optional-default-value-display-customization",
+      "checks": [
+        {
+          "name": "patch_applies",
+          "passed": true,
+          "hard": true,
+          "detail": "The reference patch applies cleanly to the base commit."
+        },
+        {
+          "name": "new_tests_pass_with_patch",
+          "passed": true,
+          "hard": true,
+          "detail": "All 5 new tests pass with the reference patch."
+        },
+        {
+          "name": "new_tests_fail_without_patch",
+          "passed": true,
+          "hard": true,
+          "detail": "4 new tests fail on the original code and pass with the patch; 1 pass either way."
+        },
+        {
+          "name": "existing_tests_still_pass",
+          "passed": true,
+          "hard": true,
+          "detail": "All 2410 reliably passing existing tests still pass with the patch."
+        },
+        {
+          "name": "new_tests_stable_across_runs",
+          "passed": true,
+          "hard": true,
+          "detail": "New tests gave identical results across 2 runs."
+        },
+        {
+          "name": "instruction_has_no_solution_code",
+          "passed": true,
+          "hard": true,
+          "detail": "The requirement does not repeat the solution's code."
+        },
+        {
+          "name": "partial_patch",
+          "passed": true,
+          "hard": false,
+          "detail": "Leaving out any one of the 2 hunks tested makes at least one new test fail."
+        },
+        {
+          "name": "blind_solve",
+          "passed": true,
+          "hard": false,
+          "detail": "A solver given only the requirement passed all 5 new tests without breaking an existing one."
+        }
+      ]
+    },
+    {
+      "id": "006-add-custom-error-message-formatting-to-choice",
+      "title": "Add custom error message formatting to Choice type",
+      "type": "feature",
+      "size": "medium",
+      "area": "src/click/types.py",
+      "status": "accepted",
+      "attempts": 1,
+      "attempt_failures": [],
+      "reason": "",
+      "duration_s": 45.8,
+      "files_changed": 1,
+      "lines_changed": 17,
+      "max_similarity": 0.17,
+      "fail_to_pass": 9,
+      "pass_to_pass": 0,
+      "package": "tasks/006-add-custom-error-message-formatting-to-choice",
+      "checks": [
+        {
+          "name": "patch_applies",
+          "passed": true,
+          "hard": true,
+          "detail": "The reference patch applies cleanly to the base commit."
+        },
+        {
+          "name": "new_tests_pass_with_patch",
+          "passed": true,
+          "hard": true,
+          "detail": "All 9 new tests pass with the reference patch."
+        },
+        {
+          "name": "new_tests_fail_without_patch",
+          "passed": true,
+          "hard": true,
+          "detail": "9 new tests fail on the original code and pass with the patch; 0 pass either way."
+        },
+        {
+          "name": "existing_tests_still_pass",
+          "passed": true,
+          "hard": true,
+          "detail": "All 2410 reliably passing existing tests still pass with the patch."
+        },
+        {
+          "name": "new_tests_stable_across_runs",
+          "passed": true,
+          "hard": true,
+          "detail": "New tests gave identical results across 2 runs."
+        },
+        {
+          "name": "instruction_has_no_solution_code",
+          "passed": true,
+          "hard": true,
+          "detail": "The requirement does not repeat the solution's code."
+        },
+        {
+          "name": "partial_patch",
+          "passed": true,
+          "hard": false,
+          "detail": "Leaving out any one of the 2 hunks tested makes at least one new test fail. 1 more only touch comments, docstrings or typing stubs and were not tested."
+        },
+        {
+          "name": "blind_solve",
+          "passed": true,
+          "hard": false,
+          "detail": "A solver given only the requirement passed all 9 new tests without breaking an existing one."
+        }
+      ]
+    }
+  ],
+  "models": {
+    "designer": {
+      "provider": "openai-compatible",
+      "role": "NON_REASONING",
+      "model": "claude-haiku-4-5",
+      "structured_output": "json_schema",
+      "requests": 1,
+      "input_tokens": 8152,
+      "output_tokens": 1149
+    },
+    "author": {
+      "provider": "openai-compatible",
+      "role": "REASONING",
+      "model": "claude-sonnet-5-5",
+      "structured_output": "tool_auto",
+      "requests": 8,
+      "input_tokens": 87435,
+      "output_tokens": 29744
+    },
+    "solver": {
+      "provider": "openai-compatible",
+      "role": "REASONING",
+      "model": "claude-sonnet-5-5",
+      "structured_output": "tool_auto",
+      "requests": 12,
+      "input_tokens": 148075,
+      "output_tokens": 9666
+    }
+  },
+  "cost": null,
+  "settings": {
+    "python_version": "3.12",
+    "test_cmd": "python -m pytest",
+    "install_cmd": null,
+    "baseline_runs": 2,
+    "validation_runs": 2,
+    "max_repairs": 2,
+    "test_timeout_s": 900,
+    "container_memory": "4g",
+    "container_cpus": 2.0,
+    "duplicate_threshold": 0.6,
+    "large_file_bytes": 60000,
+    "blind_solve": true,
+    "partial_patch": true
+  }
+}

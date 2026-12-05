@@ -1,0 +1,38 @@
+[task]
+format_version = 1
+id = "001-add-preserve-paragraphs-parameter-to-style"
+title = "Add preserve_paragraphs parameter to style function"
+type = "feature"
+size = "small"
+area = "src/click/termui.py"
+summary = "Add a preserve_paragraphs parameter to the style function in termui.py that controls whether multiple consecutive newlines should be preserved when styling text, allowing styled text to maintain paragraph breaks."
+
+[repository]
+name = "click"
+source = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+
+[environment]
+runner = "docker"
+image = "task-factory/click:cf19179e8e2f-11e906eb"
+python_version = "3.12"
+install_cmd = "python -m pip install --quiet --upgrade pip && python -m pip install --quiet -e . && python -m pip install --quiet --group tests && python -m pip install --quiet pytest"
+test_cmd = "python -m pytest"
+
+[tests]
+files = [
+    "tests/test_style_paragraphs.py",
+]
+fail_to_pass = [
+    "tests.test_style_paragraphs::test_default_unchanged",
+    "tests.test_style_paragraphs::test_empty_and_non_str",
+    "tests.test_style_paragraphs::test_leading_and_trailing_breaks",
+    "tests.test_style_paragraphs::test_long_break_preserved_verbatim",
+    "tests.test_style_paragraphs::test_no_reset",
+    "tests.test_style_paragraphs::test_paragraphs_styled_separately",
+    "tests.test_style_paragraphs::test_secho_forwards",
+    "tests.test_style_paragraphs::test_single_newline_stays_inside",
+    "tests.test_style_paragraphs::test_unstyled_paragraphs",
+]
+pass_to_pass = []
+existing_count = 2410

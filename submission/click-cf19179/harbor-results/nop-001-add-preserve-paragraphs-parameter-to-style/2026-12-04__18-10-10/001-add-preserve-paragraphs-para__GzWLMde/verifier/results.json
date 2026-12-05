@@ -1,0 +1,18 @@
+{
+ "reward": 0.0,
+ "new_tests": 9,
+ "new_tests_passed": 0,
+ "new_tests_not_passed": {
+  "tests.test_style_paragraphs::test_default_unchanged": "failed",
+  "tests.test_style_paragraphs::test_empty_and_non_str": "failed",
+  "tests.test_style_paragraphs::test_leading_and_trailing_breaks": "failed",
+  "tests.test_style_paragraphs::test_long_break_preserved_verbatim": "failed",
+  "tests.test_style_paragraphs::test_no_reset": "failed",
+  "tests.test_style_paragraphs::test_paragraphs_styled_separately": "failed",
+  "tests.test_style_paragraphs::test_secho_forwards": "failed",
+  "tests.test_style_paragraphs::test_single_newline_stays_inside": "failed",
+  "tests.test_style_paragraphs::test_unstyled_paragraphs": "failed"
+ },
+ "existing_tests": 2434,
+ "existing_tests_broken": {}
+}

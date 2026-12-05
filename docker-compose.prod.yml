@@ -1,0 +1,252 @@
+# Production: the application host. Used on its own, never layered over
+# docker-compose.yml:
+#
+#   docker compose -f docker-compose.prod.yml up -d --build --wait
+#
+# Read docs/DEPLOYMENT.md first. Settings come from .env. What differs from
+# development, and why:
+#
+# - Only the proxy is published. It ends HTTPS and replaces X-Forwarded-For.
+# - The worker holds no Docker socket. It reaches a separate sandbox host
+#   over TLS, proving itself with a certificate, and copies files to it.
+#   Code under test therefore never runs on this machine, which holds the
+#   database and every key.
+# - DEPLOYMENT=production: the API and the worker refuse to start on an
+#   unsafe setting. Nothing turns that off.
+# - The database is backed up every day.
+
+x-logging: &logging
+  # A container's log is kept to 50 MB: an unbounded one fills the disk.
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-database-url: &database-url postgresql://task_factory:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/task_factory
+x-redis-url: &redis-url redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}@redis:6379/0
+
+# What the API and the worker are both given.
+x-shared-env: &shared-env
+  DEPLOYMENT: production
+  DATABASE_URL: *database-url
+  REDIS_URL: *redis-url
+  # The address people use. Set APP_ORIGIN only when the proxy is not on
+  # port 443 (trying the stack on one machine); it must still be https.
+  APP_ORIGIN: ${APP_ORIGIN:-https://${APP_DOMAIN:?Set APP_DOMAIN in .env, the name the product is reached by}}
+  ENCRYPTION_KEYS: ${ENCRYPTION_KEYS:?Set ENCRYPTION_KEYS in .env (task-factory-admin generate-key)}
+  MODEL_ENDPOINT_ALLOWED_HOSTS: ${MODEL_ENDPOINT_ALLOWED_HOSTS:-}
+  REASONING_MODEL: ${REASONING_MODEL:-}
+  NON_REASONING_MODEL: ${NON_REASONING_MODEL:-}
+  DEFAULT_MODELS_MODEL: ${DEFAULT_MODELS_MODEL:-}
+  REASONING_PRICE_INPUT: ${REASONING_PRICE_INPUT:-}
+  REASONING_PRICE_OUTPUT: ${REASONING_PRICE_OUTPUT:-}
+  NON_REASONING_PRICE_INPUT: ${NON_REASONING_PRICE_INPUT:-}
+  NON_REASONING_PRICE_OUTPUT: ${NON_REASONING_PRICE_OUTPUT:-}
+  DEFAULT_MODELS_PRICE_INPUT: ${DEFAULT_MODELS_PRICE_INPUT:-}
+  DEFAULT_MODELS_PRICE_OUTPUT: ${DEFAULT_MODELS_PRICE_OUTPUT:-}
+  AUDIT_RETENTION_DAYS: ${AUDIT_RETENTION_DAYS:-}
+  SANDBOX_MAX_MINUTES: ${SANDBOX_MAX_MINUTES:-}
+  SANDBOX_MAX_MEMORY_GB: ${SANDBOX_MAX_MEMORY_GB:-}
+  SANDBOX_MAX_CPUS: ${SANDBOX_MAX_CPUS:-}
+  SMTP_HOST: ${SMTP_HOST:-}
+  MAIL_FROM: ${MAIL_FROM:-}
+
+services:
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Set APP_DOMAIN in .env, the name the product is reached by}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # The certificates. Losing them only means getting them again, but a
+      # certificate authority limits how often that may be done.
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - frontend
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      API_URL: http://api:8000
+    # Not published: reached only through the proxy, which is what makes
+    # the client address it passes on one the client did not choose.
+    depends_on:
+      api:
+        condition: service_healthy
+
+  api:
+    build: .
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      <<: *shared-env
+      PRICE_CURRENCY: ${PRICE_CURRENCY:-}
+      # Where the backups are, read-only, so `check-deployment` can say how
+      # old the newest is.
+      BACKUP_DIR: /backups
+    volumes:
+      - ${BACKUP_FOLDER:?Set BACKUP_FOLDER in .env, a folder on this machine for backups}:/backups:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=3)"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  worker:
+    build: .
+    restart: unless-stopped
+    logging: *logging
+    command:
+      - sh
+      - -c
+      # How many jobs run at once, and so how many test containers the
+      # sandbox host is asked to run at once. Each may use up to the
+      # ceilings in SANDBOX_MAX_*: keep the product of the two within what
+      # the sandbox host has.
+      - exec celery -A task_factory.workers.app worker --loglevel=info --concurrency=${WORKER_CONCURRENCY:-2}
+    environment:
+      <<: *shared-env
+      # The sandbox host: another machine, reached over TLS, with a
+      # certificate on each side (deploy/sandbox/make-certs.sh). The worker
+      # refuses to start in production on anything less.
+      DOCKER_HOST: tcp://${SANDBOX_HOST:?Set SANDBOX_HOST in .env, the name the certificates were made for}:${SANDBOX_PORT:-2376}
+      DOCKER_TLS_VERIFY: "1"
+      DOCKER_CERT_PATH: /sandbox-certs
+      # Files are copied to the sandbox: it shares no folder with this
+      # machine.
+      SANDBOX_FILES: copy
+      SANDBOX_WORK_DIR: /var/lib/task-factory/work
+      SANDBOX_IMAGE_DAYS: ${SANDBOX_IMAGE_DAYS:-}
+      # The models. Only the worker has these.
+      OPENAI_COMPATIBLE_HOSTS: ${OPENAI_COMPATIBLE_HOSTS:-}
+      REASONING_ENDPOINT: ${REASONING_ENDPOINT:-}
+      REASONING_API_KEY: ${REASONING_API_KEY:-}
+      NON_REASONING_ENDPOINT: ${NON_REASONING_ENDPOINT:-}
+      NON_REASONING_API_KEY: ${NON_REASONING_API_KEY:-}
+      DEFAULT_MODELS_ENDPOINT: ${DEFAULT_MODELS_ENDPOINT:-}
+      DEFAULT_MODELS_API_KEY: ${DEFAULT_MODELS_API_KEY:-}
+      # Where mail is sent through. Only the worker has the password.
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_SECURITY: ${SMTP_SECURITY:-}
+    volumes:
+      # The worker's certificate for the sandbox, read-only. No Docker
+      # socket, and the image's unprivileged user: nothing here needs root.
+      - ${SANDBOX_CERTS_DIR:?Set SANDBOX_CERTS_DIR in .env, the client folder make-certs.sh wrote}:/sandbox-certs:ro
+      # Working copies, while a job runs. Nothing here is kept: a job
+      # clears its own folder when it starts.
+      - worker-work:/var/lib/task-factory/work
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A task_factory.workers.app inspect ping -d celery@$$HOSTNAME --timeout 5"]
+      interval: 15s
+      timeout: 20s
+      retries: 6
+      start_period: 15s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      # The API runs the migrations; a worker must not start on an old schema.
+      api:
+        condition: service_healthy
+
+  # The scheduler. Exactly one may run. It only puts job names on the queue:
+  # it is given no key, no certificate and no kind of installation to check.
+  beat:
+    build: .
+    logging: *logging
+    command:
+      - celery
+      - -A
+      - task_factory.workers.app
+      - beat
+      - --loglevel=info
+      - --schedule=/tmp/celerybeat-schedule
+    environment:
+      DATABASE_URL: *database-url
+      REDIS_URL: *redis-url
+      SANDBOX_WORK_DIR: /var/lib/task-factory/work
+    # Restarted after a crash or a reboot. `check-deployment` says when its
+    # task has stopped running.
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: task_factory
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: task_factory
+    # Not published.
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U task_factory -d task_factory"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    logging: *logging
+    # A password although it is not published: anything else that reaches
+    # this network could otherwise put jobs on the queue.
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\""]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  # A dump of the whole database every day (deploy/backup.sh). It does not
+  # leave this machine by itself: copy BACKUP_FOLDER somewhere else.
+  backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    logging: *logging
+    entrypoint: ["sh", "/backup.sh"]
+    environment:
+      PGHOST: postgres
+      PGUSER: task_factory
+      PGDATABASE: task_factory
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+    volumes:
+      - ./deploy/backup.sh:/backup.sh:ro
+      - ${BACKUP_FOLDER:?Set BACKUP_FOLDER in .env, a folder on this machine for backups}:/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  worker-work:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,157 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+..........................................F.FFFFFFFFFF.................. [ 58%]
+........................................................................ [ 61%]
+................................................sssssssssssssssssssss... [ 64%]
+...............ss....................................................... [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+...................s.................................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+.......................                                                  [100%]
+=================================== FAILURES ===================================
+____________________________ test_default_is_false _____________________________
+
+    def test_default_is_false():
+>       assert click.Path().case_insensitive is False
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Path' object has no attribute 'case_insensitive'
+
+/app/tests/test_path_case_insensitive.py:15: AttributeError
+___________________________ test_info_dict_unchanged ___________________________
+
+    def test_info_dict_unchanged():
+>       assert "case_insensitive" not in click.Path(case_insensitive=True).to_info_dict()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'case_insensitive'
+
+/app/tests/test_path_case_insensitive.py:25: TypeError
+____________________ test_matches_file_with_different_case _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_matches_file_with_differe0')
+
+    def test_matches_file_with_different_case(tmp_path):
+        (tmp_path / "Data.TXT").write_text("x")
+>       p = click.Path(exists=True, case_insensitive=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'case_insensitive'
+
+/app/tests/test_path_case_insensitive.py:30: TypeError
+________________________ test_matches_nested_components ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_matches_nested_components0')
+
+    def test_matches_nested_components(tmp_path):
+        (tmp_path / "Sub").mkdir()
+        (tmp_path / "Sub" / "Inner.txt").write_text("x")
+>       p = click.Path(exists=True, case_insensitive=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'case_insensitive'
+
+/app/tests/test_path_case_insensitive.py:38: TypeError
+___________________________ test_missing_still_fails ___________________________
+
+    def test_missing_still_fails():
+>       p = click.Path(exists=True, case_insensitive=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'case_insensitive'
+
+/app/tests/test_path_case_insensitive.py:43: TypeError
+________________ test_missing_without_exists_returned_unchanged ________________
+
+    def test_missing_without_exists_returned_unchanged():
+>       p = click.Path(case_insensitive=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'case_insensitive'
+
+/app/tests/test_path_case_insensitive.py:49: TypeError
+_________________________ test_file_okay_false_checked _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_file_okay_false_checked0')
+
+    def test_file_okay_false_checked(tmp_path):
+        (tmp_path / "Data.TXT").write_text("x")
+>       p = click.Path(exists=True, file_okay=False, case_insensitive=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'case_insensitive'
+
+/app/tests/test_path_case_insensitive.py:55: TypeError
+_________________________ test_dir_okay_false_checked __________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_dir_okay_false_checked0')
+
+    def test_dir_okay_false_checked(tmp_path):
+        (tmp_path / "MyDir").mkdir()
+>       p = click.Path(exists=True, dir_okay=False, case_insensitive=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'case_insensitive'
+
+/app/tests/test_path_case_insensitive.py:62: TypeError
+________________________________ test_path_type ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_path_type0')
+
+    def test_path_type(tmp_path):
+        (tmp_path / "Data.TXT").write_text("x")
+>       p = click.Path(exists=True, case_insensitive=True, path_type=pathlib.Path)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'case_insensitive'
+
+/app/tests/test_path_case_insensitive.py:69: TypeError
+_______________________________ test_bytes_input _______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_bytes_input0')
+
+    def test_bytes_input(tmp_path):
+        (tmp_path / "Data.TXT").write_text("x")
+>       p = click.Path(exists=True, case_insensitive=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'case_insensitive'
+
+/app/tests/test_path_case_insensitive.py:77: TypeError
+______________________________ test_dash_allowed _______________________________
+
+    def test_dash_allowed():
+>       p = click.Path(allow_dash=True, exists=True, case_insensitive=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'case_insensitive'
+
+/app/tests/test_path_case_insensitive.py:82: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_path_case_insensitive.py::test_default_is_false - Attribute...
+FAILED tests/test_path_case_insensitive.py::test_info_dict_unchanged - TypeEr...
+FAILED tests/test_path_case_insensitive.py::test_matches_file_with_different_case
+FAILED tests/test_path_case_insensitive.py::test_matches_nested_components - ...
+FAILED tests/test_path_case_insensitive.py::test_missing_still_fails - TypeEr...
+FAILED tests/test_path_case_insensitive.py::test_missing_without_exists_returned_unchanged
+FAILED tests/test_path_case_insensitive.py::test_file_okay_false_checked - Ty...
+FAILED tests/test_path_case_insensitive.py::test_dir_okay_false_checked - Typ...
+FAILED tests/test_path_case_insensitive.py::test_path_type - TypeError: Path....
+FAILED tests/test_path_case_insensitive.py::test_bytes_input - TypeError: Pat...
+FAILED tests/test_path_case_insensitive.py::test_dash_allowed - TypeError: Pa...
+11 failed, 2435 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.08s
+reward 0.0: 0 of 11 new tests passed; 0 of 2435 existing tests broken

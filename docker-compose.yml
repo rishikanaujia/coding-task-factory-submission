@@ -1,0 +1,211 @@
+# Local development: `docker compose up` starts the whole product.
+#
+# Settings come from .env (see .env.example). Only the frontend is published
+# to the host for use; PostgreSQL and Redis are published on 127.0.0.1 only, on
+# unusual ports, so the tests and local tools can reach them without clashing
+# with a PostgreSQL or Redis already running on this machine.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: task_factory
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: task_factory
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-54329}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U task_factory -d task_factory"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-63799}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://task_factory:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/task_factory
+      REDIS_URL: redis://redis:6379/0
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      # Encrypts stored access tokens. Without it the product runs, and
+      # saving a credential is refused.
+      ENCRYPTION_KEYS: ${ENCRYPTION_KEYS:-}
+      # The names of the server's own models, so a run form can offer them.
+      # Names only: the API is never given a model's endpoint or key.
+      REASONING_MODEL: ${REASONING_MODEL:-}
+      NON_REASONING_MODEL: ${NON_REASONING_MODEL:-}
+      DEFAULT_MODELS_MODEL: ${DEFAULT_MODELS_MODEL:-}
+      # What those models cost, so the API can say whether they are priced,
+      # and the one currency every price and limit is in. The worker reads
+      # the same prices to work out what each piece of work cost.
+      REASONING_PRICE_INPUT: ${REASONING_PRICE_INPUT:-}
+      REASONING_PRICE_OUTPUT: ${REASONING_PRICE_OUTPUT:-}
+      NON_REASONING_PRICE_INPUT: ${NON_REASONING_PRICE_INPUT:-}
+      NON_REASONING_PRICE_OUTPUT: ${NON_REASONING_PRICE_OUTPUT:-}
+      DEFAULT_MODELS_PRICE_INPUT: ${DEFAULT_MODELS_PRICE_INPUT:-}
+      DEFAULT_MODELS_PRICE_OUTPUT: ${DEFAULT_MODELS_PRICE_OUTPUT:-}
+      PRICE_CURRENCY: ${PRICE_CURRENCY:-}
+      # Whether mail is set up, and the address it comes from. The API only
+      # says so and queues messages: it is not given the mail server's
+      # password. The worker sends.
+      SMTP_HOST: ${SMTP_HOST:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      # How long audit entries are kept, in days. Unset: kept for as long
+      # as the workspace exists. The worker has the same value and does
+      # the removing; the API only says which applies.
+      AUDIT_RETENTION_DAYS: ${AUDIT_RETENTION_DAYS:-}
+      SANDBOX_MAX_MINUTES: ${SANDBOX_MAX_MINUTES:-}
+      SANDBOX_MAX_MEMORY_GB: ${SANDBOX_MAX_MEMORY_GB:-}
+      SANDBOX_MAX_CPUS: ${SANDBOX_MAX_CPUS:-}
+      # Hosts a saved model's endpoint may name although they are not on
+      # the public internet. The worker has the same list and checks again.
+      MODEL_ENDPOINT_ALLOWED_HOSTS: ${MODEL_ENDPOINT_ALLOWED_HOSTS:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    # Not published: the browser reaches the API only through the frontend.
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=3)"
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  # Runs environment checks and generation runs. The same image as the API
+  # with another command.
+  worker:
+    build: .
+    command:
+      - celery
+      - -A
+      - task_factory.workers.app
+      - worker
+      - --loglevel=info
+      # One job at a time on a development machine: each builds an image and
+      # runs test suites. A check started while a run is going waits for it.
+      - --concurrency=1
+    environment:
+      # What the scheduler needs too; it gets these and nothing below them.
+      <<: &job-env
+        DATABASE_URL: postgresql://task_factory:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/task_factory
+        REDIS_URL: redis://redis:6379/0
+        SANDBOX_WORK_DIR: ${SANDBOX_WORK_DIR:-${PWD}/.factory/sandbox}
+      # The same keys as the API: the worker decrypts a credential at the
+      # moment it clones with it.
+      ENCRYPTION_KEYS: ${ENCRYPTION_KEYS:-}
+      # The models a run asks. Only the worker has these: the API, the
+      # scheduler and the frontend never see a model key. Without them the
+      # product works and a run fails at once, saying which are missing.
+      MODEL_ENDPOINT_ALLOWED_HOSTS: ${MODEL_ENDPOINT_ALLOWED_HOSTS:-}
+      OPENAI_COMPATIBLE_HOSTS: ${OPENAI_COMPATIBLE_HOSTS:-}
+      REASONING_ENDPOINT: ${REASONING_ENDPOINT:-}
+      REASONING_MODEL: ${REASONING_MODEL:-}
+      REASONING_API_KEY: ${REASONING_API_KEY:-}
+      NON_REASONING_ENDPOINT: ${NON_REASONING_ENDPOINT:-}
+      NON_REASONING_MODEL: ${NON_REASONING_MODEL:-}
+      NON_REASONING_API_KEY: ${NON_REASONING_API_KEY:-}
+      DEFAULT_MODELS_ENDPOINT: ${DEFAULT_MODELS_ENDPOINT:-}
+      DEFAULT_MODELS_MODEL: ${DEFAULT_MODELS_MODEL:-}
+      DEFAULT_MODELS_API_KEY: ${DEFAULT_MODELS_API_KEY:-}
+      # What the server's own models cost. Unset: their work is recorded
+      # with its tokens and no cost.
+      REASONING_PRICE_INPUT: ${REASONING_PRICE_INPUT:-}
+      REASONING_PRICE_OUTPUT: ${REASONING_PRICE_OUTPUT:-}
+      NON_REASONING_PRICE_INPUT: ${NON_REASONING_PRICE_INPUT:-}
+      NON_REASONING_PRICE_OUTPUT: ${NON_REASONING_PRICE_OUTPUT:-}
+      DEFAULT_MODELS_PRICE_INPUT: ${DEFAULT_MODELS_PRICE_INPUT:-}
+      DEFAULT_MODELS_PRICE_OUTPUT: ${DEFAULT_MODELS_PRICE_OUTPUT:-}
+      AUDIT_RETENTION_DAYS: ${AUDIT_RETENTION_DAYS:-}
+      SANDBOX_MAX_MINUTES: ${SANDBOX_MAX_MINUTES:-}
+      SANDBOX_MAX_MEMORY_GB: ${SANDBOX_MAX_MEMORY_GB:-}
+      SANDBOX_MAX_CPUS: ${SANDBOX_MAX_CPUS:-}
+      # Where mail is sent through. Unset: the product sends none and says
+      # so. The links in a message lead to APP_ORIGIN.
+      SMTP_HOST: ${SMTP_HOST:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_SECURITY: ${SMTP_SECURITY:-}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+    volumes:
+      # LOCAL DEVELOPMENT ONLY. The worker builds images and runs test
+      # containers, so it needs a Docker daemon, and here it is given this
+      # machine's. Anything holding this socket has root on the machine. In
+      # production the worker is pointed at a separate sandbox host with
+      # DOCKER_HOST instead (docs/TDD.md, 8.4).
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Working copies are mounted into test containers by path, so this
+      # folder must be at the same path here and on the Docker host.
+      - ${SANDBOX_WORK_DIR:-${PWD}/.factory/sandbox}:${SANDBOX_WORK_DIR:-${PWD}/.factory/sandbox}
+    # Root, for the Docker socket and the bind-mounted folder. The socket
+    # already gives root on the host, so an unprivileged user here would
+    # protect nothing.
+    user: root
+    # Asks the worker itself whether it is alive and connected to the queue.
+    # Without this, a worker that crashed at start-up still counted as up.
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A task_factory.workers.app inspect ping -d celery@$$HOSTNAME --timeout 5"]
+      interval: 10s
+      timeout: 15s
+      retries: 6
+      start_period: 10s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      # The API runs the migrations; a worker must not start on an old schema.
+      api:
+        condition: service_healthy
+
+  # The scheduler: finds checks and runs whose worker died and sends them
+  # again. Exactly one of these may run. It holds no encryption key and no
+  # model key: it only puts job names on the queue.
+  beat:
+    build: .
+    command:
+      - celery
+      - -A
+      - task_factory.workers.app
+      - beat
+      - --loglevel=info
+      # Its bookkeeping file, somewhere the unprivileged user can write.
+      - --schedule=/tmp/celerybeat-schedule
+    environment: *job-env
+    # Do not restart a scheduler that exits: fail visibly. A crash at start-up
+    # then shows as an exited container.
+    restart: "no"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      # Where the frontend's server forwards /api requests.
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  postgres-data:

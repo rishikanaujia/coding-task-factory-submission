@@ -1,0 +1,42 @@
+[task]
+format_version = 1
+id = "004-support-case-insensitive-matching-in-path-type"
+title = "Support case_insensitive matching in Path type"
+type = "feature"
+size = "small"
+area = "src/click/types.py"
+summary = "Add a case_insensitive parameter to the Path type constructor that enables case-insensitive path comparison and validation on case-sensitive filesystems, particularly useful for cross-platform compatibility testing."
+
+[repository]
+name = "click"
+source = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+
+[environment]
+runner = "docker"
+image = "task-factory/click:cf19179e8e2f-70914cb5"
+python_version = "3.12"
+install_cmd = "python -m pip install --quiet --upgrade pip && python -m pip install --quiet -e . && python -m pip install --quiet --group tests && python -m pip install --quiet pytest"
+test_cmd = "python -m pytest"
+
+[tests]
+files = [
+    "tests/test_path_case_insensitive.py",
+]
+fail_to_pass = [
+    "tests.test_path_case_insensitive::test_bytes_input",
+    "tests.test_path_case_insensitive::test_dash_allowed",
+    "tests.test_path_case_insensitive::test_default_is_false",
+    "tests.test_path_case_insensitive::test_dir_okay_false_checked",
+    "tests.test_path_case_insensitive::test_file_okay_false_checked",
+    "tests.test_path_case_insensitive::test_info_dict_unchanged",
+    "tests.test_path_case_insensitive::test_matches_file_with_different_case",
+    "tests.test_path_case_insensitive::test_matches_nested_components",
+    "tests.test_path_case_insensitive::test_missing_still_fails",
+    "tests.test_path_case_insensitive::test_missing_without_exists_returned_unchanged",
+    "tests.test_path_case_insensitive::test_path_type",
+]
+pass_to_pass = [
+    "tests.test_path_case_insensitive::test_default_leaves_value_unchanged",
+]
+existing_count = 2434

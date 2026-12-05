@@ -1,0 +1,45 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..e0b43f1 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -352,6 +352,11 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     :param case_sensitive: Set to false to make choices case
+         insensitive. Defaults to true.
++    :param error_message_format: Optional ``str.format`` template used as
++        the error message for an invalid value. ``{value}`` is the
++        invalid value and ``{choices}`` is the comma separated list of
++        normalized choices. Defaults to ``None``, which uses the
++        standard message.
+ 
+     .. versionchanged:: 8.4.0
+         Now generic in the choice value type. Parameterize with the type of
+@@ -373,10 +378,14 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     case_sensitive: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        error_message_format: str | None = None,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.error_message_format = error_message_format
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+@@ -482,6 +491,12 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+         .. versionadded:: 8.2
+         """
++        if self.error_message_format is not None:
++            return self.error_message_format.format(
++                value=str(value),
++                choices=", ".join(self._normalized_mapping(ctx=ctx).values()),
++            )
++
+         choices_str = ", ".join(map(repr, self._normalized_mapping(ctx=ctx).values()))
+         return ngettext(
+             "{value!r} is not {choice}.",

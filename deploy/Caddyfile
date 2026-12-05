@@ -1,0 +1,22 @@
+# The proxy in front of the product in production (docker-compose.prod.yml).
+#
+# It is the only thing published. It ends HTTPS, getting and renewing a
+# certificate for APP_DOMAIN by itself, redirects plain HTTP to HTTPS, and
+# sends everything to the frontend.
+#
+# X-Forwarded-For: Caddy does not pass on what a client sent. With no
+# trusted proxies named, it replaces the header with the address it saw
+# itself. The sign-in attempt limit counts by that address, so a client
+# must not be able to choose it (docs/PLATFORM_SLICES.md, P17).
+{$APP_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		# Browsers that have been here once use HTTPS from then on.
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		# What serves the product is nobody's business but the operator's.
+		-Server
+	}
+
+	reverse_proxy frontend:3000
+}
